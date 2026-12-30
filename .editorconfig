@@ -1,0 +1,46 @@
+# Configuración de estilo y formato para editores y herramientas.
+# Convenciones: UTF-8, fin de línea LF y salto de línea final.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+[*.{cs,csx}]
+indent_size = 4
+
+[*.{json,jsonc,yml,yaml,ts,tsx,js,jsx,css,scss,html}]
+indent_size = 2
+
+[*.{csproj,props,targets,sln,slnx,xml}]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.cs]
+# Directivas using ordenadas con las de System primero.
+dotnet_sort_system_directives_first = true
+dotnet_separate_import_directive_groups = false
+
+# Espacios de nombres con ámbito de archivo.
+csharp_style_namespace_declarations = file_scoped:suggestion
+
+# Reglas de estilo básicas.
+csharp_style_var_for_built_in_types = true:suggestion
+csharp_style_var_when_type_is_apparent = true:suggestion
+csharp_style_var_elsewhere = true:suggestion
+csharp_style_expression_bodied_methods = when_on_single_line:suggestion
+csharp_style_expression_bodied_properties = true:suggestion
+csharp_style_expression_bodied_accessors = true:suggestion
+csharp_new_line_before_open_brace = all
+csharp_indent_case_contents = true
+csharp_indent_switch_labels = true
+csharp_space_after_keywords_in_control_flow_statements = true
+
+# Formato de código (dotnet format).
+dotnet_diagnostic.IDE0055.severity = suggestion

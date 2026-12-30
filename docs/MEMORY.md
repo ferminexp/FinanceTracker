@@ -7,18 +7,23 @@ Estado y evolución del proyecto. Las reglas generales y las decisiones aprobada
 
 ## 1. Estado general del proyecto
 
-- **Fase actual:** Fase 0 — Fundaciones (planificada, no iniciada).
-- **Estado general:** proyecto en preparación. Existen la documentación de contexto y los
-  agentes de OpenCode; no hay código de aplicación, microservicios, configuración de Docker,
-  CI/CD ni pruebas.
-- **Resumen de lo que está funcionando:** ninguna funcionalidad de la aplicación está
-  implementada. Lo operativo es la base documental (`AGENTS.md`), los agentes
-  (`.opencode/agents/`) y el repositorio enlazado con GitHub (`origin/main`, commit `fb21918`).
+- **Fase actual:** Fase 0 — Fundaciones (en curso; bloque 0 de fundaciones .NET, CI backend y
+  pruebas base completado y revisado).
+- **Estado general:** proyecto en preparación. Existen documentación, agentes, skills,
+  esqueleto .NET 10 de los cinco servicios y Gateway YARP, CI de backend y pruebas de
+  integración base; no hay lógica de negocio, frontend ni Docker Compose todavía.
+- **Resumen de lo que está funcionando:** ninguna funcionalidad de usuario está implementada.
+  Lo operativo es la base documental (`AGENTS.md`, `docs/MEMORY.md`), los agentes y skills, el
+  esqueleto de los 5 servicios y el Gateway con `/health`, Serilog, ProblemDetails y
+  OpenAPI/Scalar en `Development`, el workflow de CI backend (aún no ejecutado en GitHub
+  Actions) y 37 pruebas de integración en verde. El repositorio está enlazado con GitHub
+  (`origin/main`).
 - **Última actualización:** 2026-12-30.
 
 ## 2. Funcionalidades implementadas
 
-No hay funcionalidades implementadas, probadas ni verificadas todavía.
+No hay funcionalidades de usuario implementadas, probadas ni verificadas todavía (solo el
+esqueleto técnico de la Fase 0 descrito en la sección 4).
 
 | Nombre | Descripción | Estado | Microservicio | Pruebas realizadas |
 |---|---|---|---|---|
@@ -31,9 +36,9 @@ explícitamente; el orden indicado corresponde a las fases ya aprobadas en `AGEN
 
 | Funcionalidad | Descripción | Prioridad | Dependencias | Estado |
 |---|---|---|---|---|
-| Fundaciones (Fase 0) | Estructura del repositorio, convenciones, esqueleto Docker Compose y CI mínimo | Orden de fase: 0 | — | Pendiente (no iniciada) |
+| Fundaciones (Fase 0) | Estructura del repositorio, convenciones, esqueleto Docker Compose y CI mínimo | Orden de fase: 0 | — | En curso: bloque 0 (.NET, Gateway, CI backend y pruebas base) completado y revisado; pendientes frontend, Docker Compose y verificación del CI en remoto |
 | Identity (Fase 1) | Registro, login/logout OIDC, sesiones, perfil e invitaciones por email | Orden de fase: 1 | Fundaciones | Pendiente (no iniciada) |
-| Gateway + frontend base (Fase 1) | API Gateway YARP, SPA React y flujo de autenticación OIDC | Orden de fase: 1 | Fundaciones, Identity | Pendiente (no iniciada) |
+| Gateway + frontend base (Fase 1) | API Gateway YARP, SPA React y flujo de autenticación OIDC | Orden de fase: 1 | Fundaciones, Identity | Pendiente: esqueleto del Gateway creado; faltan frontend, rutas y autenticación OIDC |
 | Transactions (Fase 2) | Cuentas personales, categorías, ingresos y gastos, historial, edición/borrado y filtros; sin transferencias entre cuentas | Orden de fase: 2 | Identity, Gateway | Pendiente (no iniciada) |
 | Groups (Fase 3) | Grupos, miembros y roles, invitaciones (enlace/código y email), gastos de grupo, repartos (partes iguales, importes exactos, porcentajes), balances, liquidaciones y mínimos movimientos | Orden de fase: 3 | Identity, Gateway | Pendiente (no iniciada) |
 | Budgets (Fase 4) | Presupuestos personales mensuales por categoría, límites, seguimiento del gasto y objetivos de ahorro | Orden de fase: 4 | Transactions | Pendiente (no iniciada) |
@@ -50,22 +55,33 @@ Resumen del estado; la arquitectura aprobada se detalla en `AGENTS.md`.
 
 | Componente | Responsabilidad | Estado |
 |---|---|---|
-| Identity | Usuarios, credenciales, OIDC, sesiones y perfil | Planificado, no existe |
-| Transactions | Cuentas, categorías y movimientos personales | Planificado, no existe |
-| Groups | Grupos, membresías, invitaciones, gastos compartidos, repartos, balances y liquidaciones | Planificado, no existe |
-| Budgets | Presupuestos personales y objetivos de ahorro | Planificado, no existe |
-| Reports | Estadísticas y agregaciones personales y de grupo | Planificado, no existe |
-| Gateway | API Gateway con YARP | Planificado, no existe |
+| Identity | Usuarios, credenciales, OIDC, sesiones y perfil | Esqueleto creado (Api con `/health`, OpenAPI/Scalar en Development, Serilog, ProblemDetails); sin lógica de negocio |
+| Transactions | Cuentas, categorías y movimientos personales | Esqueleto creado; sin lógica de negocio |
+| Groups | Grupos, membresías, invitaciones, gastos compartidos, repartos, balances y liquidaciones | Esqueleto creado; sin lógica de negocio |
+| Budgets | Presupuestos personales y objetivos de ahorro | Esqueleto creado; sin lógica de negocio |
+| Reports | Estadísticas y agregaciones personales y de grupo | Esqueleto creado; sin lógica de negocio |
+| Gateway | API Gateway con YARP | Esqueleto creado (`/health`, `ReverseProxy` vacío); sin rutas de negocio |
 | Frontend | SPA React + TypeScript + Vite | Planificado, no existe |
 
-- **Microservicios existentes:** ninguno.
-- **Tecnologías:** stack aprobado (.NET 10, ASP.NET Core, EF Core, SQLite, React, TypeScript,
-  Vite, YARP, Docker Compose, GitHub Actions, GHCR y librerías aprobadas en `AGENTS.md`); aún
-  no aplicadas en el repositorio.
+- **Estructura:** `services/<Service>/<Service>.{Domain,Application,Infrastructure,Api}` (5
+  servicios), `gateway/FinanceTracker.Gateway`, `tests/` (pruebas de integración por servicio,
+  Gateway y biblioteca auxiliar `FinanceTracker.Testing`), `FinanceTracker.sln` (28 proyectos).
+- **Microservicios existentes:** esqueleto compilable de los 5 servicios y del Gateway, sin
+  lógica de negocio; capas `Domain`/`Application`/`Infrastructure` vacías.
+- **Tecnologías aplicadas:** .NET 10 (SDK fijado en `global.json` a 10.0.300), ASP.NET Core
+  Minimal APIs, OpenAPI (`Microsoft.AspNetCore.OpenApi 10.0.16`) + Scalar (`3.6.0`), Serilog
+  (`10.0.0`), YARP (`2.3.0`), xUnit + `WebApplicationFactory` (`Microsoft.AspNetCore.Mvc.Testing
+  10.0.16`), GitHub Actions. Pendientes en el repositorio: EF Core/SQLite, FluentValidation,
+  Polly, React, Vite, Docker Compose y resto de librerías aprobadas.
 - **Bases de datos:** ninguna creada; planificada una SQLite independiente por microservicio.
 - **Comunicación entre servicios:** no implementada; planificada REST interno con Polly al
   inicio y RabbitMQ + MassTransit (outbox, consumidores idempotentes) en fases posteriores.
-- **Infraestructura Docker:** no configurada; previsto Docker Compose local desde la Fase 0.
+- **Infraestructura Docker:** no configurada en el repositorio (pendiente dentro de Fase 0).
+  Docker Desktop 4.103.0 está instalado en la máquina (Docker 29.10.2, Docker Compose v5.8.1);
+  falta verificar el demonio y crear Dockerfiles y `docker-compose.yml`.
+- **CI/CD:** `.github/workflows/ci.yml` (job `backend` en Ubuntu: restore, build y test en
+  Release con SDK 10.0.300, filtros por rutas, caché NuGet, `concurrency`, `timeout-minutes` y
+  `permissions: contents: read`). Aún no se ha ejecutado en GitHub Actions.
 - **Agentes disponibles:** `orchestrator` (principal), `implementation`, `tester` y `reviewer`
   (subagentes) en `.opencode/agents/`.
 - **Skills disponibles:** `dotnet-development`, `react-development`, `testing`, `docker` y
@@ -100,14 +116,21 @@ Fecha de registro: 2026-12-30 (acordadas durante la definición inicial y recogi
 | Despliegue solo local con Docker Compose; CI/CD con GitHub Actions y GHCR | Objetivo formativo y alcance local | 2026-12-30 | Aprobada |
 | Antes de cada commit o push, mostrar los cambios y pedir permiso explícito al usuario | Control del usuario sobre el repositorio | 2026-12-30 | Aprobada |
 | Siempre que quede algo pendiente (duda, aprobación o decisión), preguntar explícitamente al usuario | Evitar suposiciones y decisiones no consultadas | 2026-12-30 | Aprobada |
+| Minimal APIs en lugar de controladores | Sencillez y coherencia con .NET 10 | 2026-12-30 | Aprobada |
+| Versionado de API en URL: servicios `/api/v1/...`; Gateway `/api/<service>/v1/...` | Claridad y compatibilidad futura | 2026-12-30 | Aprobada |
+| OpenAPI con `Microsoft.AspNetCore.OpenApi` y Scalar como UI | Solución nativa y moderna | 2026-12-30 | Aprobada |
+| IDs GUID v7; auditoría `CreatedAtUtc`/`UpdatedAtUtc` como `DateTimeOffset` UTC; fechas de negocio como `DateOnly` | Ordenación temporal, zona horaria única | 2026-12-30 | Aprobada |
+| Frontend con CSS Modules + variables CSS (sin librería de componentes adicional) | Sin dependencias extra; encaja con `modern-react-ui` | 2026-12-30 | Aprobada |
+| Idioma por defecto español, cambio a en-GB y preferencia persistida en `localStorage` | Requisito de idiomas y UX | 2026-12-30 | Aprobada |
+| Git: commits convencionales, trabajo sobre `main` con aprobación previa para cada commit/push; imágenes `ghcr.io/ferminexp/financetracker-<service>` con etiquetas `sha-<commit>` y `latest` solo en `main`; escaneo de vulnerabilidades diferido a Fase 6 | Control del usuario y trazabilidad | 2026-12-30 | Aprobada |
+| Sin umbral de cobertura bloqueante en Fase 0 (se definirá más adelante) | Evitar fricción inicial | 2026-12-30 | Aprobada |
+| Autenticación servicio a servicio diferida a la primera llamada interna (Fase 2/4/5) | No bloquea la Fase 0 | 2026-12-30 | Aprobada |
+| Disponibilidad de Skills por defecto para todos los agentes (sin restricción por rol) | Simplicidad; cada agente aplica las que necesita | 2026-12-30 | Aprobada |
 
 ### 5.2. Decisiones pendientes (no aprobadas)
 
 Pendientes de definir con el usuario antes de implementar lo afectado (detalle en `AGENTS.md`):
 
-- Librería de componentes/estilos de UI.
-- Minimal APIs frente a controladores; versionado de API; Swashbuckle frente a Scalar.
-- Identificadores (GUID/ULID), campos de auditoría y manejo de fechas/zonas horarias.
 - Contrato REST interno y autenticación servicio a servicio.
 - Invitaciones por email: proveedor de envío, caducidad, uso único o reutilizable, invitados
   sin cuenta registrada y quién puede invitar.
@@ -119,18 +142,22 @@ Pendientes de definir con el usuario antes de implementar lo afectado (detalle e
 - KPIs exactos de informes, tratamiento de la parte personal en gastos de grupo y definición
   de periodos.
 - Archivado/eliminación de cuentas y categorías con movimientos.
-- Idioma por defecto de la interfaz y persistencia de la preferencia.
-- Convenciones de Git (commits, ramas), protección de `main`, etiquetado de imágenes en GHCR
-  y escaneo de vulnerabilidades.
+- Umbral de cobertura de pruebas.
+- Protección de `main` en GitHub y escaneo de vulnerabilidades (Fase 6).
 - Alcance concreto de la observabilidad (OpenTelemetry + Seq) en la Fase 6.
 
 ## 6. Problemas conocidos
 
-- **Errores pendientes:** ninguno registrado (no hay código ni pruebas ejecutadas).
-- **Limitaciones conocidas:** no existe todavía ninguna funcionalidad de la aplicación; las
+- **Errores pendientes:** ninguno registrado.
+- **Limitaciones conocidas:** no existe todavía ninguna funcionalidad de usuario; faltan
+  frontend, Docker Compose y la ejecución real del CI en GitHub Actions dentro de Fase 0. Las
   decisiones pendientes de la sección 5.2 bloquean las partes de diseño afectadas.
-- **Problemas de integración:** no aplica (no hay servicios implementados).
-- **Deuda técnica:** ninguna identificada todavía.
+- **Problemas de integración:** no aplica (sin lógica de negocio ni comunicación entre
+  servicios).
+- **Deuda técnica (LOW diferidos de la revisión del bloque 0):** `.dockerignore` excluye
+  `tests/` (los Dockerfiles deberán compilar el proyecto del servicio, no la solución);
+  sin `UseHttpsRedirection()`/HSTS en los hosts (planificar en Docker/Gateway o Fase 6); sin
+  correlation ID (Fase 1); alcance de la prueba de arquitectura por reflexión (opcional).
 
 ## 7. Historial de cambios
 
@@ -143,6 +170,8 @@ Pendientes de definir con el usuario antes de implementar lo afectado (detalle e
 | 2026-12-30 | Aprobación de las reglas de permiso previo a commit/push y de consulta de pendientes | Incorporadas a `AGENTS.md` | Reglas del proyecto |
 | 2026-12-30 | Creación de `docs/MEMORY.md` | Documento de estado y memoria del proyecto | Documentación del proyecto |
 | 2026-12-30 | Creación de las Skills `dotnet-development`, `react-development`, `testing`, `docker` y `modern-react-ui` | Skills disponibles en `.opencode/skills/` para todos los agentes (disponibilidad por defecto) | Estándares de desarrollo, pruebas y Docker |
+| 2026-12-30 | Fase 0 — bloque 0: fundaciones .NET, esqueleto Clean Architecture de los 5 servicios + Gateway YARP, CI backend y pruebas de integración | Build Release 0 avisos/0 errores; 37 PASS / 0 FAIL; revisión final APTO | Estructura técnica y coordinación (sin funcionalidades de usuario) |
+| 2026-12-30 | Decisiones de Fase 0 aprobadas (Minimal APIs, versionado en URL, OpenAPI + Scalar, GUID v7/UTC/`DateOnly`, CSS Modules, idioma por defecto, convenciones Git) | Registradas en esta memoria | Arquitectura y convenciones |
 
-No se ha implementado ni probado ninguna funcionalidad de la aplicación; no existen resultados
-de pruebas que registrar.
+No se ha implementado ni probado ninguna funcionalidad de usuario; el bloque 0 de fundaciones
+cuenta con 37 pruebas de integración en verde (verificación 2026-12-30).

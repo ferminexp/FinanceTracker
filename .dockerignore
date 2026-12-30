@@ -1,0 +1,25 @@
+# Contexto de build Docker (los Dockerfiles se añadirán en un bloque posterior).
+# Excluye artefactos de compilación, control de versiones, dependencias y archivos locales.
+
+**/bin/
+**/obj/
+.git/
+.gitignore
+.dockerignore
+.editorconfig
+.vs/
+.idea/
+.vscode/
+.github/
+.opencode/
+docs/
+**/node_modules/
+**/dist/
+**/coverage/
+**/TestResults/
+tests/
+**/*.Tests/
+.env
+.env.*
+**/*.log
+**/*.user

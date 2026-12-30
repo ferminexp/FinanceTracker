@@ -1,0 +1,14 @@
+<Project>
+
+  <!--
+    Propiedades comunes a todos los proyectos de FinanceTracker.
+    Las versiones de los paquetes se declaran en cada .csproj (sin gestión centralizada).
+  -->
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+</Project>
