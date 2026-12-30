@@ -7,17 +7,19 @@ Estado y evolución del proyecto. Las reglas generales y las decisiones aprobada
 
 ## 1. Estado general del proyecto
 
-- **Fase actual:** Fase 0 — Fundaciones (en curso; bloque 0 de fundaciones .NET, CI backend y
-  pruebas base completado y revisado).
+- **Fase actual:** Fase 0 — Fundaciones (en curso; completados y revisados el bloque .NET/CI y
+  el bloque de frontend base; pendiente Docker/Docker Compose).
 - **Estado general:** proyecto en preparación. Existen documentación, agentes, skills,
-  esqueleto .NET 10 de los cinco servicios y Gateway YARP, CI de backend y pruebas de
-  integración base; no hay lógica de negocio, frontend ni Docker Compose todavía.
+  esqueleto .NET 10 de los cinco servicios y Gateway YARP, esqueleto de frontend (Vite +
+  React + TypeScript con i18n es/en-GB), CI de backend y frontend, y pruebas base; no hay
+  lógica de negocio, autenticación ni Docker Compose todavía.
 - **Resumen de lo que está funcionando:** ninguna funcionalidad de usuario está implementada.
   Lo operativo es la base documental (`AGENTS.md`, `docs/MEMORY.md`), los agentes y skills, el
   esqueleto de los 5 servicios y el Gateway con `/health`, Serilog, ProblemDetails y
-  OpenAPI/Scalar en `Development`, el workflow de CI backend (aún no ejecutado en GitHub
-  Actions) y 37 pruebas de integración en verde. El repositorio está enlazado con GitHub
-  (`origin/main`).
+  OpenAPI/Scalar en `Development`, el frontend base con pantalla inicial, 404, cambio de
+  idioma persistido y formato `Intl`, los workflows de CI (aún no ejecutados en GitHub
+  Actions), 37 pruebas de integración backend y 16 pruebas frontend en verde. El repositorio
+  está enlazado con GitHub (`origin/main`, último commit `3934804`).
 - **Última actualización:** 2026-12-30.
 
 ## 2. Funcionalidades implementadas
@@ -36,9 +38,9 @@ explícitamente; el orden indicado corresponde a las fases ya aprobadas en `AGEN
 
 | Funcionalidad | Descripción | Prioridad | Dependencias | Estado |
 |---|---|---|---|---|
-| Fundaciones (Fase 0) | Estructura del repositorio, convenciones, esqueleto Docker Compose y CI mínimo | Orden de fase: 0 | — | En curso: bloque 0 (.NET, Gateway, CI backend y pruebas base) completado y revisado; pendientes frontend, Docker Compose y verificación del CI en remoto |
+| Fundaciones (Fase 0) | Estructura del repositorio, convenciones, esqueleto Docker Compose y CI mínimo | Orden de fase: 0 | — | En curso: bloques .NET/CI y frontend base completados y revisados; pendiente Docker/Docker Compose y verificación de CI en remoto |
 | Identity (Fase 1) | Registro, login/logout OIDC, sesiones, perfil e invitaciones por email | Orden de fase: 1 | Fundaciones | Pendiente (no iniciada) |
-| Gateway + frontend base (Fase 1) | API Gateway YARP, SPA React y flujo de autenticación OIDC | Orden de fase: 1 | Fundaciones, Identity | Pendiente: esqueleto del Gateway creado; faltan frontend, rutas y autenticación OIDC |
+| Gateway + frontend base (Fase 1) | API Gateway YARP, SPA React y flujo de autenticación OIDC | Orden de fase: 1 | Fundaciones, Identity | Pendiente: esqueletos de Gateway y frontend creados; faltan rutas del Gateway y autenticación OIDC |
 | Transactions (Fase 2) | Cuentas personales, categorías, ingresos y gastos, historial, edición/borrado y filtros; sin transferencias entre cuentas | Orden de fase: 2 | Identity, Gateway | Pendiente (no iniciada) |
 | Groups (Fase 3) | Grupos, miembros y roles, invitaciones (enlace/código y email), gastos de grupo, repartos (partes iguales, importes exactos, porcentajes), balances, liquidaciones y mínimos movimientos | Orden de fase: 3 | Identity, Gateway | Pendiente (no iniciada) |
 | Budgets (Fase 4) | Presupuestos personales mensuales por categoría, límites, seguimiento del gasto y objetivos de ahorro | Orden de fase: 4 | Transactions | Pendiente (no iniciada) |
@@ -61,18 +63,22 @@ Resumen del estado; la arquitectura aprobada se detalla en `AGENTS.md`.
 | Budgets | Presupuestos personales y objetivos de ahorro | Esqueleto creado; sin lógica de negocio |
 | Reports | Estadísticas y agregaciones personales y de grupo | Esqueleto creado; sin lógica de negocio |
 | Gateway | API Gateway con YARP | Esqueleto creado (`/health`, `ReverseProxy` vacío); sin rutas de negocio |
-| Frontend | SPA React + TypeScript + Vite | Planificado, no existe |
+| Frontend | SPA React + TypeScript + Vite | Esqueleto creado (Vite 8, React 19, TypeScript, React Router, TanStack Query, Zustand, i18next es/en-GB, CSS Modules, layout accesible); sin auth ni llamadas a API |
 
 - **Estructura:** `services/<Service>/<Service>.{Domain,Application,Infrastructure,Api}` (5
-  servicios), `gateway/FinanceTracker.Gateway`, `tests/` (pruebas de integración por servicio,
-  Gateway y biblioteca auxiliar `FinanceTracker.Testing`), `FinanceTracker.sln` (28 proyectos).
+  servicios), `gateway/FinanceTracker.Gateway`, `frontend/` (SPA Vite + React + TypeScript),
+  `tests/` (pruebas de integración por servicio, Gateway y biblioteca auxiliar
+  `FinanceTracker.Testing`), `frontend/src/test/` (setup y MSW), `FinanceTracker.sln` (28
+  proyectos).
 - **Microservicios existentes:** esqueleto compilable de los 5 servicios y del Gateway, sin
   lógica de negocio; capas `Domain`/`Application`/`Infrastructure` vacías.
 - **Tecnologías aplicadas:** .NET 10 (SDK fijado en `global.json` a 10.0.300), ASP.NET Core
   Minimal APIs, OpenAPI (`Microsoft.AspNetCore.OpenApi 10.0.16`) + Scalar (`3.6.0`), Serilog
   (`10.0.0`), YARP (`2.3.0`), xUnit + `WebApplicationFactory` (`Microsoft.AspNetCore.Mvc.Testing
-  10.0.16`), GitHub Actions. Pendientes en el repositorio: EF Core/SQLite, FluentValidation,
-  Polly, React, Vite, Docker Compose y resto de librerías aprobadas.
+  10.0.16`), React 19, TypeScript 7, Vite 8, React Router 7, TanStack Query 5, Zustand 5,
+  i18next 27 + react-i18next 18, Vitest 5, Testing Library y MSW 3, GitHub Actions. Pendientes
+  en el repositorio: EF Core/SQLite, FluentValidation, Polly, React Hook Form + Zod, Recharts,
+  oidc-client-ts/react-oidc-context, Docker Compose y resto de librerías aprobadas.
 - **Bases de datos:** ninguna creada; planificada una SQLite independiente por microservicio.
 - **Comunicación entre servicios:** no implementada; planificada REST interno con Polly al
   inicio y RabbitMQ + MassTransit (outbox, consumidores idempotentes) en fases posteriores.
@@ -81,7 +87,9 @@ Resumen del estado; la arquitectura aprobada se detalla en `AGENTS.md`.
   falta verificar el demonio y crear Dockerfiles y `docker-compose.yml`.
 - **CI/CD:** `.github/workflows/ci.yml` (job `backend` en Ubuntu: restore, build y test en
   Release con SDK 10.0.300, filtros por rutas, caché NuGet, `concurrency`, `timeout-minutes` y
-  `permissions: contents: read`). Aún no se ha ejecutado en GitHub Actions.
+  `permissions: contents: read`) y `.github/workflows/frontend.yml` (Node 24, `npm ci`, build y
+  test con filtros por rutas, caché npm con `package-lock.json`, `concurrency`, timeout y
+  permisos de solo lectura). Aún no se han ejecutado en GitHub Actions.
 - **Agentes disponibles:** `orchestrator` (principal), `implementation`, `tester` y `reviewer`
   (subagentes) en `.opencode/agents/`.
 - **Skills disponibles:** `dotnet-development`, `react-development`, `testing`, `docker` y
@@ -154,10 +162,19 @@ Pendientes de definir con el usuario antes de implementar lo afectado (detalle e
   decisiones pendientes de la sección 5.2 bloquean las partes de diseño afectadas.
 - **Problemas de integración:** no aplica (sin lógica de negocio ni comunicación entre
   servicios).
-- **Deuda técnica (LOW diferidos de la revisión del bloque 0):** `.dockerignore` excluye
-  `tests/` (los Dockerfiles deberán compilar el proyecto del servicio, no la solución);
-  sin `UseHttpsRedirection()`/HSTS en los hosts (planificar en Docker/Gateway o Fase 6); sin
-  correlation ID (Fase 1); alcance de la prueba de arquitectura por reflexión (opcional).
+- **Deuda técnica (LOW diferidos de las revisiones de Fase 0):**
+  - Backend: `.dockerignore` excluye `tests/` (los Dockerfiles deberán compilar el proyecto del
+    servicio, no la solución); sin `UseHttpsRedirection()`/HSTS en los hosts (planificar en
+    Docker/Gateway o Fase 6); sin correlation ID (Fase 1); alcance de la prueba de
+    arquitectura por reflexión (opcional).
+  - Frontend: `routing.test.tsx` replica las rutas en lugar de usar `router.tsx`/`App`; falta
+    prueba del arranque con idioma persistido (`initI18n` + `document.lang`); `formatDate` no
+    define aún el tratamiento de fechas solo-fecha (`YYYY-MM-DD`) ni de fechas inválidas;
+    clave `app.tagline` sin uso en los locales; `vitest.config.ts` fuera de `tsconfig.node.json`
+    y comentario desactualizado en `vite.config.ts`; foco visible solo con `box-shadow` en
+    `forced-colors`; el store no sanea un idioma persistido no soportado; sin `errorElement`
+    ni manejo visible de fallo de arranque en el router; `.dockerignore` no excluye
+    `frontend/**/*.test.*` ni `frontend/src/test/`.
 
 ## 7. Historial de cambios
 
@@ -172,6 +189,8 @@ Pendientes de definir con el usuario antes de implementar lo afectado (detalle e
 | 2026-12-30 | Creación de las Skills `dotnet-development`, `react-development`, `testing`, `docker` y `modern-react-ui` | Skills disponibles en `.opencode/skills/` para todos los agentes (disponibilidad por defecto) | Estándares de desarrollo, pruebas y Docker |
 | 2026-12-30 | Fase 0 — bloque 0: fundaciones .NET, esqueleto Clean Architecture de los 5 servicios + Gateway YARP, CI backend y pruebas de integración | Build Release 0 avisos/0 errores; 37 PASS / 0 FAIL; revisión final APTO | Estructura técnica y coordinación (sin funcionalidades de usuario) |
 | 2026-12-30 | Decisiones de Fase 0 aprobadas (Minimal APIs, versionado en URL, OpenAPI + Scalar, GUID v7/UTC/`DateOnly`, CSS Modules, idioma por defecto, convenciones Git) | Registradas en esta memoria | Arquitectura y convenciones |
+| 2026-12-30 | Commit `3934804`: bloque .NET/CI de Fase 0 publicado en `origin/main` | Revisión APTO; 37 PASS / 0 FAIL | Base técnica y CI backend |
+| 2026-12-30 | Fase 0 — bloque frontend base: scaffold Vite + React + TypeScript, layout accesible, i18n es/en-GB persistida, Vitest + Testing Library + MSW y CI frontend | `npm run build` correcto; 16 PASS / 0 FAIL; revisión APTO | Frontend base (sin auth ni API) |
 
-No se ha implementado ni probado ninguna funcionalidad de usuario; el bloque 0 de fundaciones
-cuenta con 37 pruebas de integración en verde (verificación 2026-12-30).
+No se ha implementado ni probado ninguna funcionalidad de usuario; la Fase 0 cuenta con 37
+pruebas de integración backend y 16 pruebas frontend en verde (verificación 2026-12-30).

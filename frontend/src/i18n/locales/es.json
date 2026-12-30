@@ -1,0 +1,34 @@
+{
+  "app": {
+    "name": "FinanceTracker",
+    "tagline": "Finanzas personales y gastos compartidos"
+  },
+  "accessibility": {
+    "skipToContent": "Saltar al contenido principal"
+  },
+  "navigation": {
+    "primaryLabel": "Navegación principal",
+    "home": "Inicio"
+  },
+  "language": {
+    "label": "Idioma",
+    "options": {
+      "es": "Español",
+      "en-GB": "English (UK)"
+    }
+  },
+  "home": {
+    "title": "Bienvenido a FinanceTracker",
+    "welcome": "Gestiona tus finanzas personales y los gastos compartidos con otras personas en un solo lugar.",
+    "description": "La aplicación está en construcción: pronto podrás registrar cuentas, gastos, presupuestos y grupos."
+  },
+  "notFound": {
+    "code": "Error 404",
+    "title": "Página no encontrada",
+    "description": "La página que buscas no existe o se ha movido.",
+    "backHome": "Volver al inicio"
+  },
+  "footer": {
+    "text": "FinanceTracker · Finanzas personales y gastos compartidos"
+  }
+}
