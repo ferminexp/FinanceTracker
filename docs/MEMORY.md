@@ -68,6 +68,9 @@ Resumen del estado; la arquitectura aprobada se detalla en `AGENTS.md`.
 - **Infraestructura Docker:** no configurada; previsto Docker Compose local desde la Fase 0.
 - **Agentes disponibles:** `orchestrator` (principal), `implementation`, `tester` y `reviewer`
   (subagentes) en `.opencode/agents/`.
+- **Skills disponibles:** `dotnet-development`, `react-development`, `testing`, `docker` y
+  `modern-react-ui` en `.opencode/skills/<id>/SKILL.md`. Descubiertas automáticamente por
+  OpenCode y disponibles por igual para todos los agentes (sin restricción por rol).
 
 ## 5. Decisiones técnicas
 
@@ -139,6 +142,7 @@ Pendientes de definir con el usuario antes de implementar lo afectado (detalle e
 | 2026-12-30 | Enlazado del repositorio local con GitHub (rama `main`, remoto `origin`, primer push) | Commit `fb21918` publicado en `origin/main` | Infraestructura del repositorio |
 | 2026-12-30 | Aprobación de las reglas de permiso previo a commit/push y de consulta de pendientes | Incorporadas a `AGENTS.md` | Reglas del proyecto |
 | 2026-12-30 | Creación de `docs/MEMORY.md` | Documento de estado y memoria del proyecto | Documentación del proyecto |
+| 2026-12-30 | Creación de las Skills `dotnet-development`, `react-development`, `testing`, `docker` y `modern-react-ui` | Skills disponibles en `.opencode/skills/` para todos los agentes (disponibilidad por defecto) | Estándares de desarrollo, pruebas y Docker |
 
 No se ha implementado ni probado ninguna funcionalidad de la aplicación; no existen resultados
 de pruebas que registrar.
