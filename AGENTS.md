@@ -285,6 +285,10 @@ observabilidad (ver "Decisiones pendientes").
   ajenos al alcance.
 - No crear ni modificar agentes, skills, `opencode.json` u otras configuraciones del entorno
   salvo instrucción expresa.
+- Antes de cada `commit` o `push`, mostrar al usuario los cambios y solicitar su permiso
+  explícito. Está prohibido hacer `commit` o `push` sin esa autorización concreta.
+- Siempre que quede algo pendiente (una duda, una aprobación o una decisión), preguntar al
+  usuario de forma explícita en lugar de dejarlo sin resolver o asumir una respuesta.
 - Ser transparente: indicar qué se ha cambiado, qué pruebas se han ejecutado y qué bloqueos
   existen. No afirmar que algo funciona sin haberlo comprobado.
 - Comunicación con el usuario en español; código y nombres técnicos en inglés; interfaz de
